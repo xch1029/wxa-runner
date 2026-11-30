@@ -2,30 +2,36 @@
   "hash": "5adeaa2f",
   "configHash": "898ab0cd",
   "lockfileHash": "aa868cfd",
-  "browserHash": "74f8f756",
+  "browserHash": "fb8e6a59",
   "optimized": {
     "vue": {
       "src": "../../../node_modules/.pnpm/vue@3.5.44_typescript@5.9.3/node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "75754f64",
+      "fileHash": "1e31cd33",
       "needsInterop": false
     },
     "vitepress > @vue/devtools-api": {
       "src": "../../../node_modules/.pnpm/@vue+devtools-api@7.7.10/node_modules/@vue/devtools-api/dist/index.js",
       "file": "vitepress___@vue_devtools-api.js",
-      "fileHash": "123fd4e2",
+      "fileHash": "6bc3bfe4",
       "needsInterop": false
     },
     "vitepress > @vueuse/core": {
       "src": "../../../node_modules/.pnpm/@vueuse+core@12.8.2_typescript@5.9.3/node_modules/@vueuse/core/index.mjs",
       "file": "vitepress___@vueuse_core.js",
-      "fileHash": "4ea930c1",
+      "fileHash": "5cecb5fa",
       "needsInterop": false
     },
     "@theme/index": {
       "src": "../../../node_modules/.pnpm/vitepress@1.6.4_@algolia+cl_b231ae19d60cb1da8286759b21878bcc/node_modules/vitepress/dist/client/theme-default/index.js",
       "file": "@theme_index.js",
-      "fileHash": "9fbedef6",
+      "fileHash": "bf05d784",
+      "needsInterop": false
+    },
+    "vitepress-plugin-llms": {
+      "src": "../../../node_modules/.pnpm/vitepress-plugin-llms@1.14.0/node_modules/vitepress-plugin-llms/dist/index.js",
+      "file": "vitepress-plugin-llms.js",
+      "fileHash": "cd566f4a",
       "needsInterop": false
     }
   },
@@ -35,6 +41,9 @@
     },
     "chunk-GEHYJ7AI": {
       "file": "chunk-GEHYJ7AI.js"
+    },
+    "chunk-DWA4UIM3": {
+      "file": "chunk-DWA4UIM3.js"
     }
   }
 }
