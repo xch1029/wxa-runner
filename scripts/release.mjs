@@ -71,21 +71,29 @@ function pack(packages) {
   });
 }
 
-/** 像外部用户一样在新目录里用 npm 安装：wxa-runner dev 能启动示例项目，编译器和基础库都找得到 */
+/** 像外部用户一样在新目录里用 npm 安装：wxa-runner-h dev 能启动示例项目，编译器和基础库都找得到 */
 async function smokeTest(tarballs, version) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wxa-runner-smoke-'));
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'wxa-runner-smoke', private: true }));
   console.log(`在 ${dir} 安装打包出的 ${tarballs.length} 个包`);
-  run('npm', ['install', '--no-audit', '--no-fund', ...tarballs], { cwd: dir });
+  // 内置基础库是 GitHub 上的可选依赖，下载很慢；Windows、macOS 冒烟用开发者工具的基础库就够了。
+  // Linux（CI）要验证内置基础库，保持完整安装
+  const installArgs = ['install', '--no-audit', '--no-fund'];
+  if (process.platform !== 'linux') installArgs.push('--omit=optional');
+  run('npm', [...installArgs, ...tarballs], { cwd: dir });
 
-  const bin = path.join(dir, 'node_modules', '.bin', 'wxa-runner');
+  const win = process.platform === 'win32';
+  const bin = path.join(dir, 'node_modules', '.bin', win ? 'wxa-runner-h.cmd' : 'wxa-runner-h');
   const printed = run(bin, ['--version'], { cwd: dir }).trim();
-  if (printed !== version) throw new Error(`wxa-runner --version 输出 ${printed}，应为 ${version}`);
-  run('node', ['-e', "require('@open-wxa/wxa-runner-playwright')"], { cwd: dir });
+  if (printed !== version) throw new Error(`wxa-runner-h --version 输出 ${printed}，应为 ${version}`);
+  run('node', ['-e', "require('wxa-runner-h-playwright')"], { cwd: dir });
 
   const port = await freePort();
   const project = path.join(root, 'examples', 'hello-world');
-  const server = spawn(bin, ['dev', project, '--host', '127.0.0.1', '--port', String(port), '--no-watch'], { cwd: dir });
+  const args = ['dev', project, '--host', '127.0.0.1', '--port', String(port), '--no-watch'];
+  const server = win
+    ? spawn(`"${bin}" ${args.map(quoteWindows).join(' ')}`, { cwd: dir, shell: true })
+    : spawn(bin, args, { cwd: dir });
   let output = '';
   try {
     const started = await new Promise(resolve => {
@@ -114,9 +122,22 @@ async function smokeTest(tarballs, version) {
     }
   } finally {
     server.kill();
+    // 等子进程退出，Windows 上目录被占用时删不掉
+    await new Promise(resolve => {
+      if (server.exitCode !== null || server.signalCode) return resolve();
+      const timer = setTimeout(resolve, 3000);
+      server.once('exit', () => {
+        clearTimeout(timer);
+        resolve();
+      });
+    });
   }
   console.log(output.trim());
-  fs.rmSync(dir, { recursive: true, force: true });
+  try {
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  } catch {
+    // 临时目录清理失败不影响发布结果
+  }
   console.log('试跑通过');
 }
 
@@ -155,5 +176,14 @@ function freePort() {
 }
 
 function run(command, args, options = {}) {
-  return execFileSync(command, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...options });
+  const stdio = ['ignore', 'pipe', 'inherit'];
+  if (process.platform !== 'win32') return execFileSync(command, args, { encoding: 'utf8', stdio, ...options });
+  // Windows 上 pnpm、npm 是 .cmd，Node 不允许直接执行；交给 cmd 解析，带空格的参数自己加引号
+  const line = [command, ...args].map(quoteWindows).join(' ');
+  return execFileSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', line], { encoding: 'utf8', stdio, ...options });
+}
+
+function quoteWindows(arg) {
+  const text = String(arg);
+  return /[\s"&|<>^()]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }

@@ -42,7 +42,7 @@ GitHub Actions 的完整配置见[在 CI 里跑小程序 E2E 测试](./ci.md)。
 支持。wxa-runner 运行的是编译产物，把 uni-app、Taro 编译出的 `mp-weixin` 目录传给它：
 
 ```bash
-npx wxa-runner dev ./dist/dev/mp-weixin
+npx wxa-runner-h dev ./dist/dev/mp-weixin
 ```
 
 开发时先运行框架的监听构建，改了源码后 wxa-runner 自动热更新，见[快速开始](./getting-started.md#uni-app)。

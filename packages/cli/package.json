@@ -1,6 +1,6 @@
 {
-  "name": "wxa-runner",
-  "version": "0.7.0",
+  "name": "wxa-runner-h",
+  "version": "0.8.0",
   "description": "Run WeChat Mini Programs in the browser on the official base library, for debugging and E2E testing",
   "keywords": [
     "wechat",
@@ -27,17 +27,17 @@
     "url": "https://github.com/open-wxa/wxa-runner/issues"
   },
   "bin": {
-    "wxa-runner": "./bin/wxa-runner.js"
+    "wxa-runner-h": "./bin/wxa-runner-h.js"
   },
   "files": [
     "bin"
   ],
   "scripts": {
-    "dev": "node bin/wxa-runner.js"
+    "dev": "node bin/wxa-runner-h.js"
   },
   "dependencies": {
-    "@open-wxa/wxa-runner-core": "workspace:*",
-    "@open-wxa/wxa-runner-extractor": "workspace:*",
+    "wxa-runner-h-core": "workspace:*",
+    "wxa-runner-h-extractor": "workspace:*",
     "chalk": "^4.1.2",
     "commander": "^11.1.0"
   },

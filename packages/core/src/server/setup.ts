@@ -7,7 +7,7 @@ import path from 'path';
 import { build, Plugin } from 'esbuild';
 
 export const SETUP_FILE_NAMES = ['wxa.setup.ts', 'wxa.setup.js', 'wxa.setup.mjs'];
-const SETUP_MODULE = '@open-wxa/wxa-runner-core/setup';
+const SETUP_MODULE = 'wxa-runner-h-core/setup';
 const ENV_PREFIX = 'WXA_';
 
 /** 项目目录（project.config.json 所在目录）下约定名称的 setup 文件 */

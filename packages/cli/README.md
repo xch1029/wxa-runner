@@ -3,7 +3,7 @@
 在普通浏览器里，用**微信官方基础库**运行小程序。为本地调试和 E2E 自动化测试而生。
 
 ```bash
-npx wxa-runner dev ./dist/dev/mp-weixin   # 原生小程序目录，或 uni-app / Taro 编译产物
+npx wxa-runner-h dev ./dist/dev/mp-weixin   # 原生小程序目录，或 uni-app / Taro 编译产物
 # → http://localhost:3000
 ```
 
@@ -14,9 +14,9 @@ npx wxa-runner dev ./dist/dev/mp-weixin   # 原生小程序目录，或 uni-app 
 
 | 命令 | 作用 |
 | --- | --- |
-| `wxa-runner dev <项目目录>` | 启动开发服务器，改动后热更新 |
-| `wxa-runner baselib list` | 列出可用的基础库及兼容性 |
-| `wxa-runner baselib extract [版本]` | 解包基础库（`dev` 会自动执行） |
+| `wxa-runner-h dev <项目目录>` | 启动开发服务器，改动后热更新 |
+| `wxa-runner-h baselib list` | 列出可用的基础库及兼容性 |
+| `wxa-runner-h baselib extract [版本]` | 解包基础库（`dev` 会自动执行） |
 
 命令选项和环境变量、跳过登录、热更新、在 Playwright 中测试等用法见[文档](https://open-wxa.github.io/wxa-runner/)。
 

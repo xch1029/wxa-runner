@@ -1,6 +1,6 @@
 ---
 title: 在 CI 里跑微信小程序 E2E 测试
-titleTemplate: ':title | wxa-runner'
+titleTemplate: ':title | wxa-runner-h'
 description: 不装微信开发者工具，在 GitHub Actions 的 Linux 机器上无头运行小程序 E2E 自动化测试：内置基础库和编译器，原生小程序和 uni-app 的完整配置，限制和排查方法。
 ---
 
@@ -15,7 +15,7 @@ wxa-runner 在浏览器里运行小程序。没有开发者工具时，它用随
 
 先在本地按[用 Playwright 写微信小程序 E2E 测试](./testing.md)写好用例，确认 `npx playwright test` 能通过。
 
-- `@open-wxa/wxa-runner-playwright` 装在 `devDependencies` 里，CI 安装依赖时会一起装上内置基础库和编译器
+- `wxa-runner-h-playwright` 装在 `devDependencies` 里，CI 安装依赖时会一起装上内置基础库和编译器
 - `playwright.config.ts` 里用的是 `channel: 'chrome'`，GitHub Actions 的 Linux 机器自带 Google Chrome
 
 ## GitHub Actions

@@ -12,7 +12,7 @@ description: 用 --devtools-login 借本机微信开发者工具的登录态访�
 - [插件](#插件)页面：不加时不下载插件代码，打不开插件页面
 
 ```bash
-wxa-runner dev ./dist/dev/mp-weixin --devtools-login
+wxa-runner-h dev ./dist/dev/mp-weixin --devtools-login
 ```
 
 这个选项以前叫 `--real-login`（Playwright 的 `wxaServerOptions` 里是 `realLogin`），旧名暂时仍可用，启动时提示改用新名。

@@ -1,16 +1,16 @@
 ---
 layout: home
-title: wxa-runner
+title: wxa-runner-h
 titleTemplate: 在浏览器里运行微信小程序，做 E2E 测试和调试
 
 hero:
-  name: wxa-runner
+  name: wxa-runner-h
   text: 在浏览器里<br>运行微信小程序
   tagline: 用微信官方基础库渲染，Playwright 无头 E2E 测试，Chrome DevTools 调试。CI 里不装开发者工具也能跑
   image:
     light: /logo.png
     dark: /logo-dark.png
-    alt: wxa-runner
+    alt: wxa-runner-h
   actions:
     - theme: brand
       text: 快速开始
@@ -50,7 +50,7 @@ features:
 ## 一行命令启动
 
 ```bash
-npx wxa-runner dev ./dist/dev/mp-weixin   # 原生小程序目录，或 uni-app / Taro 编译产物
+npx wxa-runner-h dev ./dist/dev/mp-weixin   # 原生小程序目录，或 uni-app / Taro 编译产物
 # → http://localhost:3000
 ```
 

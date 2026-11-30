@@ -14,7 +14,7 @@ wxa-runner 在浏览器页面上提供 `window.__wxa_test_api__`，用来读取�
 先装上命令行和类型：
 
 ```bash
-pnpm add -D @playwright/test wxa-runner @open-wxa/wxa-runner-core
+pnpm add -D @playwright/test wxa-runner-h wxa-runner-h-core
 ```
 
 用 Playwright 自带的 `webServer` 启动开发服务器。跑测试时加 `--no-watch`，不热更新，运行环境和真机一致：
@@ -25,7 +25,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   webServer: {
-    command: 'npx wxa-runner dev . --no-watch --port 3000',
+    command: 'npx wxa-runner-h dev . --no-watch --port 3000',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI
   },
@@ -36,7 +36,7 @@ export default defineConfig({
 在用例里打开页面，等小程序启动完成，再通过 `page.evaluate` 调用测试 API：
 
 ```ts
-/// <reference types="@open-wxa/wxa-runner-core/test-api" />
+/// <reference types="wxa-runner-h-core/test-api" />
 import { test, expect } from '@playwright/test';
 
 test('提交后跳转到结果页', async ({ page }) => {
@@ -107,9 +107,9 @@ await page.goto('/');
 ## 类型
 
 上面示例第一行的引用为 `window.__wxa_test_api__` 提供类型，也可以写进 tsconfig 的 `compilerOptions.types`。
-需要把 `@open-wxa/wxa-runner-core` 加为开发依赖。
+需要把 `wxa-runner-h-core` 加为开发依赖。
 
-编写 mock 时用到的 `ApiHandler`、`WxaTestApi` 等类型可以从 `@open-wxa/wxa-runner-core` 导入。
+编写 mock 时用到的 `ApiHandler`、`WxaTestApi` 等类型可以从 `wxa-runner-h-core` 导入。
 
 ## 注意事项
 

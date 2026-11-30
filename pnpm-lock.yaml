@@ -14,9 +14,6 @@ importers:
       '@commitlint/config-conventional':
         specifier: ^20.5.3
         version: 20.5.3
-      '@open-wxa/wxa-runner-playwright':
-        specifier: workspace:*
-        version: link:packages/playwright
       '@playwright/test':
         specifier: ^1.64.0
         version: 1.64.0
@@ -65,25 +62,28 @@ importers:
       ws:
         specifier: ^8.22.0
         version: 8.22.0
+      wxa-runner-h-playwright:
+        specifier: workspace:*
+        version: link:packages/playwright
 
   packages/cli:
     dependencies:
-      '@open-wxa/wxa-runner-core':
-        specifier: workspace:*
-        version: link:../core
-      '@open-wxa/wxa-runner-extractor':
-        specifier: workspace:*
-        version: link:../extractor
       chalk:
         specifier: ^4.1.2
         version: 4.1.2
       commander:
         specifier: ^11.1.0
         version: 11.1.0
+      wxa-runner-h-core:
+        specifier: workspace:*
+        version: link:../core
+      wxa-runner-h-extractor:
+        specifier: workspace:*
+        version: link:../extractor
 
   packages/compiler:
     dependencies:
-      '@open-wxa/wxa-runner-extractor':
+      wxa-runner-h-extractor:
         specifier: workspace:*
         version: link:../extractor
     devDependencies:
@@ -100,12 +100,6 @@ importers:
 
   packages/core:
     dependencies:
-      '@open-wxa/wxa-runner-compiler':
-        specifier: workspace:*
-        version: link:../compiler
-      '@open-wxa/wxa-runner-extractor':
-        specifier: workspace:*
-        version: link:../extractor
       chokidar:
         specifier: ^3.5.3
         version: 3.6.0
@@ -118,6 +112,12 @@ importers:
       ws:
         specifier: ^8.14.2
         version: 8.22.0
+      wxa-runner-h-compiler:
+        specifier: workspace:*
+        version: link:../compiler
+      wxa-runner-h-extractor:
+        specifier: workspace:*
+        version: link:../extractor
     devDependencies:
       '@types/express':
         specifier: ^4.17.21
@@ -147,7 +147,7 @@ importers:
 
   packages/playwright:
     dependencies:
-      '@open-wxa/wxa-runner-core':
+      wxa-runner-h-core:
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -704,7 +704,7 @@ packages:
     libc: [glibc]
 
   '@open-wxa/wxa-baselib@https://codeload.github.com/open-wxa/wxa-baselib/tar.gz/25495a9ea11724fee7e276e2db9b2c9e8cba9175':
-    resolution: {tarball: https://codeload.github.com/open-wxa/wxa-baselib/tar.gz/25495a9ea11724fee7e276e2db9b2c9e8cba9175}
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/open-wxa/wxa-baselib/tar.gz/25495a9ea11724fee7e276e2db9b2c9e8cba9175}
     version: 0.1.0
 
   '@oxfmt/binding-android-arm-eabi@0.74.0':

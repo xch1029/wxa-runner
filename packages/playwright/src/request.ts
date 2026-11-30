@@ -1,4 +1,4 @@
-import type { MockRequest, RecordedRequest } from '@open-wxa/wxa-runner-core';
+import type { MockRequest, RecordedRequest } from 'wxa-runner-h-core';
 
 /** 小程序发出的一个 wx.request */
 export interface MiniProgramRequest extends RecordedRequest {

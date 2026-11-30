@@ -1,6 +1,6 @@
 {
-  "name": "@open-wxa/wxa-runner-playwright",
-  "version": "0.7.0",
+  "name": "wxa-runner-h-playwright",
+  "version": "0.8.0",
   "description": "Playwright fixture for wxa-runner: starts the dev server per worker, reads page data and asserts mini-program requests",
   "keywords": [
     "wechat",
@@ -42,7 +42,7 @@
     "dev": "tsup --watch"
   },
   "dependencies": {
-    "@open-wxa/wxa-runner-core": "workspace:*"
+    "wxa-runner-h-core": "workspace:*"
   },
   "peerDependencies": {
     "@playwright/test": ">=1.64.0"

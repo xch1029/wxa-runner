@@ -16,7 +16,7 @@ wxa-runner 在普通的 Chrome 里，用**微信官方基础库**运行小程序
 在 `project.config.json` 所在目录运行：
 
 ```bash
-npx wxa-runner dev . --open
+npx wxa-runner-h dev . --open
 ```
 
 ### uni-app
@@ -28,21 +28,21 @@ npx wxa-runner dev . --open
 npm run dev:mp-weixin
 
 # 终端 2
-npx wxa-runner dev ./dist/dev/mp-weixin --open
+npx wxa-runner-h dev ./dist/dev/mp-weixin --open
 ```
 
 HBuilderX 创建的项目，编译产物在 `unpackage/dist/dev/mp-weixin`。改了源码后 uni-app 重新构建，wxa-runner 自动[热更新](./hot-reload.md)。
 
 ### Taro 等其他框架
 
-和 uni-app 一样：先运行框架的监听构建，再把编译产物目录传给 `wxa-runner dev`。
+和 uni-app 一样：先运行框架的监听构建，再把编译产物目录传给 `wxa-runner-h dev`。
 
 ### 启动之后
 
 ```
 [wxa-runner] 编译完成：3 个页面，1 个组件，17ms
 
-  wxa-runner 已启动
+  wxa-runner-h 已启动
   地址      http://localhost:3000
   项目      /path/to/my-app
   基础库    3.7.0

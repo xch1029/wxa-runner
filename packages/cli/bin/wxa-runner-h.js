@@ -8,7 +8,7 @@ const { spawn } = require('child_process');
 const program = new Command();
 
 program
-  .name('wxa-runner')
+  .name('wxa-runner-h')
   .description('在浏览器中用官方基础库运行微信小程序')
   .version(require('../package.json').version);
 
@@ -26,7 +26,7 @@ program
   // 旧名，开发服务器会提示改用 --devtools-login
   .addOption(new Option('--real-login').hideHelp())
   .action(async (projectPath, options) => {
-    const { DevServer } = require('@open-wxa/wxa-runner-core');
+    const { DevServer } = require('wxa-runner-h-core');
 
     try {
       const server = new DevServer({
@@ -42,7 +42,7 @@ program
       const url = await server.start();
 
       console.log('');
-      console.log(chalk.green('  wxa-runner 已启动'));
+      console.log(chalk.green('  wxa-runner-h 已启动'));
       console.log(`  地址      ${chalk.cyan(url)}`);
       console.log(`  项目      ${server.project.root}`);
       console.log(`  基础库    ${server.baseLib.version}${server.baseLib.source === 'bundled' ? '（内置）' : ''}`);
@@ -66,7 +66,7 @@ baselib
   .command('list')
   .description('列出可用的基础库：本机微信开发者工具已下载的和内置的')
   .action(() => {
-    const { listBaseLibs, MAX_COMPATIBLE_VERSION } = require('@open-wxa/wxa-runner-extractor');
+    const { listBaseLibs, MAX_COMPATIBLE_VERSION } = require('wxa-runner-h-extractor');
     const libs = listBaseLibs();
     if (libs.length === 0) {
       console.log(chalk.yellow('没有找到基础库，请先安装并打开一次微信开发者工具，或重新安装依赖以安装内置基础库'));
@@ -84,7 +84,7 @@ baselib
   .command('extract [version]')
   .description('解包基础库到缓存目录（dev 命令会自动执行；内置基础库无需解包，直接输出所在目录）')
   .action(version => {
-    const { resolveBaseLib } = require('@open-wxa/wxa-runner-extractor');
+    const { resolveBaseLib } = require('wxa-runner-h-extractor');
     try {
       const lib = resolveBaseLib({ version });
       console.log(`${chalk.green('✓')} 基础库 ${lib.version} → ${lib.dir}`);

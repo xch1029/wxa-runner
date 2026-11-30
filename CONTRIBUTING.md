@@ -6,11 +6,11 @@
 
 ```
 packages/
-  extractor/   @open-wxa/wxa-runner-extractor  定位开发者工具、选择并解包基础库（.wxvpkg），没有时用内置基础库
-  compiler/    @open-wxa/wxa-runner-compiler   调用官方 wcc / wcsc 编译 WXML / WXSS（开发者工具或 miniprogram-compiler 自带）
-  core/        @open-wxa/wxa-runner-core       项目构建、开发服务器、浏览器端运行时
-  cli/         wxa-runner                      命令行（包名不带 scope，npx wxa-runner 直接可用）
-  playwright/  @open-wxa/wxa-runner-playwright Playwright fixture
+  extractor/   wxa-runner-h-extractor  定位开发者工具、选择并解包基础库（.wxvpkg），没有时用内置基础库
+  compiler/    wxa-runner-h-compiler   调用官方 wcc / wcsc 编译 WXML / WXSS（开发者工具或 miniprogram-compiler 自带）
+  core/        wxa-runner-h-core       项目构建、开发服务器、浏览器端运行时
+  cli/         wxa-runner                      命令行（包名不带 scope，npx wxa-runner-h 直接可用）
+  playwright/  wxa-runner-h-playwright Playwright fixture
 examples/      showcase（覆盖主要功能，「能力」页逐项对照原生组件和 API）、hello-world（发布前试跑用）、custom-tabbar（自定义 tabBar）、subpackages（分包预下载和分包异步化）、worker（Worker）
 tests/         unit / integration / e2e，playwright（用 fixture 写的用例）
 docs/          使用文档，同时是 VitePress 文档站点的源文件
@@ -43,7 +43,7 @@ node packages/cli/bin/wxa-runner.js dev examples/showcase --open   # 用源码�
 [.github/workflows/ci.yml](./.github/workflows/ci.yml) 跑 `pnpm lint`，并在 ubuntu-latest 上跑全部测试（`pnpm test` 和 `pnpm test:playwright`），
 测试前先确认编译器、基础库和 Chrome 都找得到：缺少时依赖它们的用例会自动跳过，CI 却显示通过。
 最后用 `node scripts/release.mjs --dry-run` 打包全部 npm 包，像外部用户一样在新目录里用 npm 安装，确认
-`wxa-runner dev` 能启动示例项目、用上内置基础库和 miniprogram-compiler。
+`wxa-runner-h dev` 能启动示例项目、用上内置基础库和 miniprogram-compiler。
 
 ## 文档站点
 

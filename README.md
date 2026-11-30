@@ -1,11 +1,11 @@
-# wxa-runner
+# wxa-runner-h
 
 > 在普通浏览器里，用**微信官方基础库**运行小程序。为本地调试和 E2E 自动化测试而生。
 
 **[文档](https://open-wxa.github.io/wxa-runner/)** · [English](./README.en.md) · 中文
 
 ```bash
-npx wxa-runner dev ./dist/dev/mp-weixin   # 原生小程序目录，或 uni-app / Taro 编译产物
+npx wxa-runner-h dev ./dist/dev/mp-weixin   # 原生小程序目录，或 uni-app / Taro 编译产物
 # → http://localhost:3000
 ```
 

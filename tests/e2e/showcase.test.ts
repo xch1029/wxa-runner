@@ -180,6 +180,28 @@ describe.skipIf(!e2eReady)('showcase 示例', () => {
     }
   });
 
+  it('工具栏可以搜索页面、带启动参数切换，tab 页也保留参数', async () => {
+    await open();
+
+    // 搜索框输入完整路径 + 参数直接启动
+    await page.click('.wxa-route');
+    expect(await page.locator('.wxa-page-switcher').isVisible()).toBe(true);
+    await page.fill('.wxa-page-switcher-search', 'pages/detail/detail?id=1&from=share');
+    await page.press('.wxa-page-switcher-search', 'Enter');
+    await waitForPage('pages/detail/detail');
+    expect(await current().locator('#detail-id').textContent()).toBe('id = 1');
+    expect(await page.locator('.wxa-page-switcher').isVisible()).toBe(false);
+
+    // 启动参数单独填，点列表切到 tabBar 页面：清栈重新启动，参数仍然生效
+    await page.click('.wxa-route');
+    await page.fill('.wxa-page-switcher-query', 'foo=bar');
+    await page.click('.wxa-page-switcher-item[data-path="pages/lab/lab"]');
+    await waitForPage('pages/lab/lab');
+    expect(await page.locator('.wxa-tabbar').isVisible()).toBe(true);
+    expect(await page.textContent('.wxa-route-text')).toBe('pages/lab/lab?foo=bar');
+    expect(await page.textContent('.wxa-scale')).toBe('100%');
+  });
+
   it('页面和滚动容器不显示滚动条，也不占用页面宽度（与真机的浮层滚动条一致）', async () => {
     // Playwright 默认用 --hide-scrollbars 启动，这里去掉它，按普通浏览器的行为验证
     const plain = await chromium.launch({ ...chromeLaunchOptions, ignoreDefaultArgs: ['--hide-scrollbars'] });

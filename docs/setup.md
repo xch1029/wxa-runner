@@ -22,23 +22,23 @@ description: 用 wxa.setup.ts 在小程序启动前预置 Storage、mock wx.logi
 
 ```ts
 // wxa.setup.ts
-import { defineSetup } from '@open-wxa/wxa-runner-core/setup';
+import { defineSetup } from 'wxa-runner-h-core/setup';
 
 export default defineSetup({
   storage: { token: 'test-token' }
 });
 ```
 
-不用安装任何依赖就能运行。把 `@open-wxa/wxa-runner-core` 加为开发依赖后，编辑器里有类型提示。
+不用安装任何依赖就能运行。把 `wxa-runner-h-core` 加为开发依赖后，编辑器里有类型提示。
 
 **3. 启动，确认生效**
 
 ```bash
 # 原生小程序
-wxa-runner dev .
+wxa-runner-h dev .
 
 # uni-app
-wxa-runner dev ./dist/dev/mp-weixin --setup ./wxa.setup.ts
+wxa-runner-h dev ./dist/dev/mp-weixin --setup ./wxa.setup.ts
 ```
 
 启动信息里出现 `setup` 一行，说明找到了文件；浏览器控制台打印 `[wxa-runner] setup 已应用`，并列出预置的存储、
@@ -109,7 +109,7 @@ export default defineSetup(({ env }) => ({
 ```
 
 ```bash
-WXA_TOKEN=xxx wxa-runner dev .
+WXA_TOKEN=xxx wxa-runner-h dev .
 ```
 
 ### 模拟定位和授权

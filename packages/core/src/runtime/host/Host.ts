@@ -23,6 +23,7 @@ import { createSystemApis } from './api/system';
 import { tempFileRootPath } from './api/tempFiles';
 import { createUiApis } from './api/ui';
 import { createWebViewApis } from './api/webView';
+import { buildPageIndex } from './pageIndex';
 import { PageStack } from './PageStack';
 import { PageView } from './PageView';
 import { cloneInto, cloneNativeInto } from './realm';
@@ -108,6 +109,10 @@ export class Host implements HostApi {
       : undefined;
     this.shell.setTabBar(tabBar, pagePath => this.enqueueRoute(() => this.switchTab(pagePath)));
     this.shell.onBack(() => this.enqueueRoute(() => this.navigateBack(1)));
+    // 切换器选页等同开发者工具的「以此页重新编译启动」：清空页面栈，tab 页也能带参数
+    this.shell.setPageIndex(buildPageIndex(this.info), url => {
+      void this.enqueueRoute(() => this.reLaunch(url));
+    });
 
     this.registerApis();
   }

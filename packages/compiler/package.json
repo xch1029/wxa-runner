@@ -1,6 +1,6 @@
 {
-  "name": "@open-wxa/wxa-runner-compiler",
-  "version": "0.7.0",
+  "name": "wxa-runner-h-compiler",
+  "version": "0.8.0",
   "description": "Wrapper around the official WXML/WXSS compilers (wcc/wcsc) shipped with WeChat DevTools",
   "license": "MIT",
   "author": "open-wxa",
@@ -22,7 +22,7 @@
     "build": "tsup"
   },
   "dependencies": {
-    "@open-wxa/wxa-runner-extractor": "workspace:*"
+    "wxa-runner-h-extractor": "workspace:*"
   },
   "optionalDependencies": {
     "miniprogram-compiler": "0.2.3"

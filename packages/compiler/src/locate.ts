@@ -12,7 +12,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { findDevtoolsPackageDirs } from '@open-wxa/wxa-runner-extractor';
+import { findDevtoolsPackageDirs } from 'wxa-runner-h-extractor';
 
 export interface CompilerBinaries {
   wcc: string;

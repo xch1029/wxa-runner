@@ -6,16 +6,16 @@ description: wxa-runner 命令行：dev 启动开发服务器的选项（端口�
 
 | 命令 | 作用 |
 | --- | --- |
-| [`wxa-runner dev <项目目录>`](#wxa-runner-dev) | 启动开发服务器，在浏览器里运行小程序，改动后热更新 |
-| [`wxa-runner baselib list`](#wxa-runner-baselib) | 列出可用的基础库及兼容性 |
-| [`wxa-runner baselib extract [版本]`](#wxa-runner-baselib) | 解包基础库（`dev` 会自动执行） |
+| [`wxa-runner-h dev <项目目录>`](#wxa-runner-dev) | 启动开发服务器，在浏览器里运行小程序，改动后热更新 |
+| [`wxa-runner-h baselib list`](#wxa-runner-baselib) | 列出可用的基础库及兼容性 |
+| [`wxa-runner-h baselib extract [版本]`](#wxa-runner-baselib) | 解包基础库（`dev` 会自动执行） |
 
-没装成开发依赖时在前面加 `npx`，如 `npx wxa-runner dev .`。
+没装成开发依赖时在前面加 `npx`，如 `npx wxa-runner-h dev .`。
 
-## wxa-runner dev
+## wxa-runner-h dev
 
 ```bash
-wxa-runner dev <项目目录> [选项]
+wxa-runner-h dev <项目目录> [选项]
 ```
 
 `<项目目录>` 是小程序目录：原生项目的 `project.config.json` 所在目录，或 uni-app、Taro 等框架编译出的 `mp-weixin` 目录。
@@ -24,7 +24,7 @@ wxa-runner dev <项目目录> [选项]
 | --- | --- | --- |
 | `-p, --port <端口>` | `3000` | 端口号 |
 | `--host <地址>` | `localhost` | 监听地址 |
-| `-b, --baselib <版本>` | 最新的兼容版本 | 基础库版本，见 [wxa-runner baselib](#wxa-runner-baselib) |
+| `-b, --baselib <版本>` | 最新的兼容版本 | 基础库版本，见 [wxa-runner-h baselib](#wxa-runner-baselib) |
 | `--setup <文件>` | 自动查找 | 小程序启动前执行的 [setup 文件](./setup.md)，路径相对当前目录。不指定时使用项目目录下的 `wxa.setup.ts` / `.js` / `.mjs` |
 | `--no-setup` | | 不执行 setup 文件 |
 | `--no-watch` | | 不监听文件变化、不热更新，运行环境与真机一致。跑测试时用 |
@@ -35,26 +35,26 @@ wxa-runner dev <项目目录> [选项]
 
 ```bash
 # 原生小程序，启动后打开浏览器
-wxa-runner dev . --open
+wxa-runner-h dev . --open
 
 # uni-app：先运行 uni-app 的监听构建，再启动编译产物；setup 文件放在源码目录
-wxa-runner dev ./dist/dev/mp-weixin --setup ./wxa.setup.ts
+wxa-runner-h dev ./dist/dev/mp-weixin --setup ./wxa.setup.ts
 
 # 用指定的基础库版本
-wxa-runner dev . --baselib 3.5.8
+wxa-runner-h dev . --baselib 3.5.8
 
 # 给测试用：不热更新，端口固定
-wxa-runner dev . --no-watch --port 3000
+wxa-runner-h dev . --no-watch --port 3000
 ```
 
 地址带上 `?path=` 直接打开指定页面，其余参数作为页面参数：`http://localhost:3000/?path=pages/detail/detail&id=1`。
 
-## wxa-runner baselib
+## wxa-runner-h baselib
 
 | 命令 | 作用 |
 | --- | --- |
-| `wxa-runner baselib list` | 列出可用的基础库：本机开发者工具下载过的和内置的，标出默认使用的版本 |
-| `wxa-runner baselib extract [版本]` | 解包基础库到 `~/.wxa-runner/baselib`，输出所在目录。内置基础库不用解包，直接输出所在目录 |
+| `wxa-runner-h baselib list` | 列出可用的基础库：本机开发者工具下载过的和内置的，标出默认使用的版本 |
+| `wxa-runner-h baselib extract [版本]` | 解包基础库到 `~/.wxa-runner/baselib`，输出所在目录。内置基础库不用解包，直接输出所在目录 |
 
 基础库的来源和版本：
 

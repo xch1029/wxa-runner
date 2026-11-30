@@ -1,4 +1,4 @@
-# @open-wxa/wxa-runner-extractor
+# wxa-runner-h-extractor
 
 [wxa-runner](https://github.com/open-wxa/wxa-runner) 的内部包：查找、选择并解包微信官方基础库。
 一般不需要直接安装，用 [`wxa-runner`](https://www.npmjs.com/package/wxa-runner) 即可。

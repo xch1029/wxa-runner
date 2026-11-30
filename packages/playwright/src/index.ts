@@ -1,7 +1,7 @@
 /**
- * @open-wxa/wxa-runner-playwright：在 Playwright 里测试小程序
+ * wxa-runner-h-playwright：在 Playwright 里测试小程序
  *
- *   import { test, expect } from '@open-wxa/wxa-runner-playwright';
+ *   import { test, expect } from 'wxa-runner-h-playwright';
  *
  *   test('下单', async ({ miniProgram }) => {
  *     await miniProgram.open('pages/index/index');
@@ -11,7 +11,7 @@
 
 import path from 'path';
 import { expect as baseExpect, test as base } from '@playwright/test';
-import { DevServer } from '@open-wxa/wxa-runner-core';
+import { DevServer } from 'wxa-runner-h-core';
 import { miniProgramMatchers } from './matchers';
 import { createMiniProgram, MiniProgram } from './miniProgram';
 import { devServerOptions, WxaServerOptions } from './server';

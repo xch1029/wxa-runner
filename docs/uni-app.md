@@ -1,6 +1,6 @@
 ---
 title: uni-app 微信小程序 E2E 测试
-titleTemplate: ':title | wxa-runner'
+titleTemplate: ':title | wxa-runner-h'
 description: 给 uni-app 项目写微信小程序 E2E 测试：用 wxa-runner 在浏览器里运行 mp-weixin 编译产物，本地热更新调试，用 Playwright 无头测试，setup 跳过登录，CI 里先构建再测试。
 ---
 
@@ -29,7 +29,7 @@ wxa-runner 只认编译产物目录，先确认它在哪里：
 npm run dev:mp-weixin
 
 # 终端 2
-npx wxa-runner dev ./dist/dev/mp-weixin --open
+npx wxa-runner-h dev ./dist/dev/mp-weixin --open
 ```
 
 改了源码后 uni-app 重新构建，wxa-runner 自动热更新。uni-app 的页面用 `Component()` 构造，修改页面的 JS 后只重新挂载这一页，
@@ -42,7 +42,7 @@ npx wxa-runner dev ./dist/dev/mp-weixin --open
 `dist` 目录由 uni-app 生成，重新构建时可能被清空，所以 [setup 文件](./setup.md)放在源码根目录，启动时用 `--setup` 指定：
 
 ```bash
-npx wxa-runner dev ./dist/dev/mp-weixin --setup ./wxa.setup.ts
+npx wxa-runner-h dev ./dist/dev/mp-weixin --setup ./wxa.setup.ts
 ```
 
 ## 写 E2E 测试
@@ -50,7 +50,7 @@ npx wxa-runner dev ./dist/dev/mp-weixin --setup ./wxa.setup.ts
 **1. 安装**
 
 ```bash
-npm i -D @playwright/test @open-wxa/wxa-runner-playwright
+npm i -D @playwright/test wxa-runner-h-playwright
 ```
 
 用例在本机安装的 Google Chrome 里运行。没装 Chrome 时，运行 `npx playwright install chrome`。
@@ -60,7 +60,7 @@ npm i -D @playwright/test @open-wxa/wxa-runner-playwright
 ```ts
 // playwright.config.ts
 import { defineConfig } from '@playwright/test';
-import type { WxaOptions } from '@open-wxa/wxa-runner-playwright';
+import type { WxaOptions } from 'wxa-runner-h-playwright';
 
 export default defineConfig<WxaOptions>({
   testDir: 'e2e',
@@ -78,7 +78,7 @@ export default defineConfig<WxaOptions>({
 
 ```ts
 // e2e/index.spec.ts
-import { test, expect } from '@open-wxa/wxa-runner-playwright';
+import { test, expect } from 'wxa-runner-h-playwright';
 
 test('首页能打开', async ({ miniProgram }) => {
   await miniProgram.open('pages/index/index');

@@ -1,16 +1,16 @@
-# @open-wxa/wxa-runner-playwright
+# wxa-runner-h-playwright
 
 在 Playwright 里测试微信小程序：每个 worker 自动启动 [wxa-runner](https://github.com/open-wxa/wxa-runner) 开发服务器，
 用例里直接拿到 `miniProgram`，能读页面 `data`、断言小程序发出的请求，跳转后不用手动等待。
 
 ```bash
-pnpm add -D @playwright/test @open-wxa/wxa-runner-playwright
+pnpm add -D @playwright/test wxa-runner-h-playwright
 ```
 
 ```ts
 // playwright.config.ts，放在小程序项目目录（project.config.json 所在目录）
 import { defineConfig } from '@playwright/test';
-import type { WxaOptions } from '@open-wxa/wxa-runner-playwright';
+import type { WxaOptions } from 'wxa-runner-h-playwright';
 
 export default defineConfig<WxaOptions>({
   testDir: 'e2e',
@@ -20,7 +20,7 @@ export default defineConfig<WxaOptions>({
 
 ```ts
 // e2e/order.spec.ts
-import { test, expect } from '@open-wxa/wxa-runner-playwright';
+import { test, expect } from 'wxa-runner-h-playwright';
 
 test('提交订单后跳转到结果页', async ({ miniProgram }) => {
   await miniProgram.mock('login', { code: 'test_code' });   // 打开前声明，App.onLaunch 里就生效
@@ -52,7 +52,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   webServer: {
-    command: 'npx wxa-runner dev . --no-watch --port 3000',
+    command: 'npx wxa-runner-h dev . --no-watch --port 3000',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI
   },

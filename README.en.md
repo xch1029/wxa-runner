@@ -1,11 +1,11 @@
-# wxa-runner
+# wxa-runner-h
 
 > Run WeChat Mini Programs in a regular browser on the **official base library**. Built for local debugging and end-to-end testing.
 
 English · [中文](./README.md)
 
 ```bash
-npx wxa-runner dev ./dist/dev/mp-weixin   # a native mini program, or uni-app / Taro build output
+npx wxa-runner-h dev ./dist/dev/mp-weixin   # a native mini program, or uni-app / Taro build output
 # → http://localhost:3000
 ```
 
@@ -26,13 +26,13 @@ It does not replace DevTools: previewing, uploading and on-device debugging stil
 Requires Node.js ≥ 18. Run it in the mini program directory (where `project.config.json` is, or the `mp-weixin` directory a uni-app / Taro build produces):
 
 ```bash
-npx wxa-runner dev . --open
+npx wxa-runner-h dev . --open
 ```
 
 ```
 [wxa-runner] 编译完成：3 个页面，1 个组件，17ms
 
-  wxa-runner 已启动
+  wxa-runner-h 已启动
   地址      http://localhost:3000
   项目      /path/to/my-app
   基础库    3.7.0
@@ -52,7 +52,7 @@ See [docs/cli.md](./docs/cli.md) (in Chinese) for command options and environmen
 Put a `wxa.setup.ts` next to `project.config.json`; it runs before the mini program starts:
 
 ```ts
-import { defineSetup } from '@open-wxa/wxa-runner-core/setup';
+import { defineSetup } from 'wxa-runner-h-core/setup';
 
 export default defineSetup(({ env }) => ({
   storage: { token: env.WXA_TOKEN },                              // seed storage
@@ -76,10 +76,10 @@ See [docs/hot-reload.md](./docs/hot-reload.md) (in Chinese).
 
 ### Testing with Playwright
 
-Install `@open-wxa/wxa-runner-playwright`; each worker starts its own dev server:
+Install `wxa-runner-h-playwright`; each worker starts its own dev server:
 
 ```ts
-import { test, expect } from '@open-wxa/wxa-runner-playwright';
+import { test, expect } from 'wxa-runner-h-playwright';
 
 test('navigates to the result page after submitting', async ({ miniProgram }) => {
   await miniProgram.mock('login', { code: 'test_code' });  // declared before opening: already applies in App.onLaunch

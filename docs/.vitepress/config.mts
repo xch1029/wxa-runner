@@ -9,7 +9,7 @@ const SITE_URL = 'https://open-wxa.github.io/wxa-runner/';
 const BASE = new URL(SITE_URL).pathname;
 const REPO_URL = 'https://github.com/open-wxa/wxa-runner';
 
-const title = 'wxa-runner';
+const title = 'wxa-runner-h';
 const description =
   '在浏览器里用微信官方基础库运行微信小程序：Playwright 无头 E2E 测试，CI 和 Linux 上不需要开发者工具；Chrome DevTools 调试、热更新。支持原生小程序和 uni-app、Taro 编译产物';
 
@@ -38,9 +38,9 @@ export default defineConfig({
           '渲染、组件、生命周期都是微信官方基础库的代码。可以用 Chrome DevTools 调试，用 Playwright 写无头 E2E 测试，',
           '在 setup 文件里预置登录态、mock 原生 API、拦截 wx.request。',
           '',
-          '- 启动：`npx wxa-runner dev <小程序目录>`',
-          '- Playwright 测试：`@open-wxa/wxa-runner-playwright`，提供 `miniProgram` fixture',
-          '- setup 文件的类型：`@open-wxa/wxa-runner-core/setup`',
+          '- 启动：`npx wxa-runner-h dev <小程序目录>`',
+          '- Playwright 测试：`wxa-runner-h-playwright`，提供 `miniProgram` fixture',
+          '- setup 文件的类型：`wxa-runner-h-core/setup`',
           `- 源码：${REPO_URL}`
         ].join('\n'),
         ignoreFiles: ['research/**'],
@@ -60,7 +60,7 @@ export default defineConfig({
       {
         name: 'keywords',
         content:
-          '微信小程序,小程序调试,小程序自动化测试,小程序 E2E 测试,Playwright,uni-app,Taro,基础库,小程序模拟器,wxa-runner'
+          '微信小程序,小程序调试,小程序自动化测试,小程序 E2E 测试,Playwright,uni-app,Taro,基础库,小程序模拟器,wxa-runner-h'
       }
     ],
     // Google Search Console 的站点验证
@@ -100,7 +100,7 @@ export default defineConfig({
         softwareVersion: pkg.version,
         license: `${REPO_URL}/blob/main/LICENSE`,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        sameAs: [REPO_URL, 'https://www.npmjs.com/package/wxa-runner']
+        sameAs: [REPO_URL, 'https://www.npmjs.com/package/wxa-runner-h']
       };
       head.push(['script', { type: 'application/ld+json' }, JSON.stringify(jsonLd)]);
     }

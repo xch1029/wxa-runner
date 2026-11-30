@@ -1,4 +1,4 @@
-# @open-wxa/wxa-runner-compiler
+# wxa-runner-h-compiler
 
 [wxa-runner](https://github.com/open-wxa/wxa-runner) 的内部包：调用微信官方的 WXML / WXSS 编译器（wcc / wcsc）。
 一般不需要直接安装，用 [`wxa-runner`](https://www.npmjs.com/package/wxa-runner) 即可。

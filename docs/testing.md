@@ -1,6 +1,6 @@
 ---
-titleTemplate: ':title | wxa-runner'
-description: 用 Playwright 给微信小程序写 E2E 测试：安装 @open-wxa/wxa-runner-playwright，打开页面、点击、断言页面 data，mock 原生 API、拦截和断言 wx.request。
+titleTemplate: ':title | wxa-runner-h'
+description: 用 Playwright 给微信小程序写 E2E 测试：安装 wxa-runner-h-playwright，打开页面、点击、断言页面 data，mock 原生 API、拦截和断言 wx.request。
 ---
 
 # 用 Playwright 写微信小程序 E2E 测试
@@ -12,7 +12,7 @@ CI 里无头运行，Linux 上不需要开发者工具。
 
 fixture 是 Playwright 的概念：测试框架在每个用例开始前准备好、作为参数传进来的对象。Playwright 自带的 `page`（浏览器页面）就是一个 fixture。
 
-`@open-wxa/wxa-runner-playwright` 提供了一个叫 `miniProgram` 的 fixture。用了它，就不用自己启动 wxa-runner、打开浏览器、等小程序启动，
+`wxa-runner-h-playwright` 提供了一个叫 `miniProgram` 的 fixture。用了它，就不用自己启动 wxa-runner、打开浏览器、等小程序启动，
 用例里直接写要测的东西：
 
 ```ts
@@ -30,7 +30,7 @@ test('点击「详情」进入详情页', async ({ miniProgram }) => {
 **1. 安装**
 
 ```bash
-pnpm add -D @playwright/test @open-wxa/wxa-runner-playwright
+pnpm add -D @playwright/test wxa-runner-h-playwright
 ```
 
 用例在本机安装的 Google Chrome 里运行。没装 Chrome 时，运行 `npx playwright install chrome`。
@@ -43,7 +43,7 @@ pnpm add -D @playwright/test @open-wxa/wxa-runner-playwright
 ```ts
 // playwright.config.ts
 import { defineConfig } from '@playwright/test';
-import type { WxaOptions } from '@open-wxa/wxa-runner-playwright';
+import type { WxaOptions } from 'wxa-runner-h-playwright';
 
 export default defineConfig<WxaOptions>({
   testDir: 'e2e',
@@ -61,7 +61,7 @@ export default defineConfig<WxaOptions>({
 
 ```ts
 // e2e/index.spec.ts
-import { test, expect } from '@open-wxa/wxa-runner-playwright';
+import { test, expect } from 'wxa-runner-h-playwright';
 
 test('首页能打开', async ({ miniProgram }) => {
   await miniProgram.open();
@@ -70,7 +70,7 @@ test('首页能打开', async ({ miniProgram }) => {
 });
 ```
 
-`test` 和 `expect` 要从 `@open-wxa/wxa-runner-playwright` 导入，不是 `@playwright/test`：这样用例里才有 `miniProgram`，
+`test` 和 `expect` 要从 `wxa-runner-h-playwright` 导入，不是 `@playwright/test`：这样用例里才有 `miniProgram`，
 `expect` 才有 `toHavePath` 等断言。
 
 **4. 运行**
@@ -86,7 +86,7 @@ npx playwright test --ui       # 图形界面，可以一步步回看
 下面是一个完整的例子：下单前 mock 登录、拦截下单接口，点击提交后检查跳转、页面 data 和发出的请求。各部分的说明见后面几节。
 
 ```ts
-import { test, expect } from '@open-wxa/wxa-runner-playwright';
+import { test, expect } from 'wxa-runner-h-playwright';
 
 test('提交订单后跳转到结果页', async ({ miniProgram }) => {
   // 打开页面前声明，App.onLaunch 里就生效

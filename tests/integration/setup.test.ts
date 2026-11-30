@@ -21,7 +21,7 @@ const MINI_PROGRAM = {
 };
 
 const SETUP_TS = `
-import { defineSetup } from '@open-wxa/wxa-runner-core/setup';
+import { defineSetup } from 'wxa-runner-h-core/setup';
 import { USER } from './fixtures/user';
 
 const code: string = 'dev_code';

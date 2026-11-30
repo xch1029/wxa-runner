@@ -1,11 +1,11 @@
 /**
- * setup：小程序启动前准备运行环境（@open-wxa/wxa-runner-core/setup）
+ * setup：小程序启动前准备运行环境（wxa-runner-h-core/setup）
  *
  * 浏览器里拿不到真实的登录 code、用户信息、定位等，setup 在 App.onLaunch 之前
  * 预置存储、覆盖原生 API、拦截请求，让小程序直接进入「已登录」之类的状态。
  *
  *   // wxa.setup.ts（放在项目根目录自动生效，或用 --setup 指定）
- *   import { defineSetup } from '@open-wxa/wxa-runner-core/setup';
+ *   import { defineSetup } from 'wxa-runner-h-core/setup';
  *
  *   export default defineSetup(({ env }) => ({
  *     storage: { token: env.WXA_TOKEN },

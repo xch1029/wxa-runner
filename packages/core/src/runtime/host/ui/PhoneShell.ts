@@ -4,9 +4,11 @@
 
 import type { DeviceProfile } from '../../types';
 import { menuButtonRect, NAVIGATION_BAR_HEIGHT, TAB_BAR_HEIGHT } from '../api/system';
+import type { PageGroup } from '../pageIndex';
 import { element } from './dom';
 import { openImagePreview } from './ImagePreview';
 import { openPicker, PickerOptions, PickerSession } from './Picker';
+import { PageSwitcher } from './PageSwitcher';
 import { DEVICE_BEZEL, SHELL_CSS, STAGE_GAP, STAGE_PADDING } from './styles';
 
 export interface NavigationState {
@@ -91,7 +93,11 @@ export class PhoneShell {
   private readonly backButton: HTMLButtonElement;
   private readonly tabBar: HTMLElement;
   private readonly overlay: HTMLElement;
+  private readonly toolbarWrap: HTMLElement;
+  private readonly routeButton: HTMLButtonElement;
   private readonly routeLabel: HTMLElement;
+  private pageSwitcher: PageSwitcher | null = null;
+  private route = '';
   private toastEl: HTMLElement | null = null;
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
   private noticeEl: HTMLElement | null = null;
@@ -131,8 +137,10 @@ export class PhoneShell {
             ${profile.safeAreaBottom ? '<div class="wxa-home-indicator"></div>' : ''}
           </div>
         </div>
-        <div class="wxa-toolbar">
-          <span class="wxa-route"></span><button class="wxa-scale"></button><button class="wxa-reload">刷新</button>
+        <div class="wxa-toolbar-wrap">
+          <div class="wxa-toolbar">
+            <button class="wxa-route" aria-haspopup="dialog" aria-expanded="false" title="切换页面"><span class="wxa-route-text"></span><span class="wxa-route-caret"></span></button><button class="wxa-scale"></button><button class="wxa-reload">刷新</button>
+          </div>
         </div>
       </div>`;
 
@@ -140,6 +148,8 @@ export class PhoneShell {
     this.slot = root.querySelector('.wxa-device-slot')!;
     this.device = root.querySelector('.wxa-device')!;
     this.toolbar = root.querySelector('.wxa-toolbar')!;
+    this.toolbarWrap = root.querySelector('.wxa-toolbar-wrap')!;
+    this.routeButton = root.querySelector('.wxa-route')!;
     this.scaleButton = root.querySelector('.wxa-scale')!;
     this.statusBar = root.querySelector('.wxa-statusbar')!;
     this.navBar = root.querySelector('.wxa-navbar')!;
@@ -149,7 +159,7 @@ export class PhoneShell {
     this.pages = root.querySelector('.wxa-pages')!;
     this.tabBar = root.querySelector('.wxa-tabbar')!;
     this.overlay = root.querySelector('.wxa-overlay')!;
-    this.routeLabel = root.querySelector('.wxa-route')!;
+    this.routeLabel = root.querySelector('.wxa-route-text')!;
     root.querySelector('.wxa-reload')!.addEventListener('click', () => location.reload());
 
     this.scaleButton.addEventListener('click', () => {
@@ -192,13 +202,32 @@ export class PhoneShell {
     this.backButton.addEventListener('click', handler);
   }
 
+  /** 注入页面列表，点路由文本打开切换器；启动方式由 Host 决定 */
+  setPageIndex(groups: PageGroup[], onLaunch: (url: string) => void) {
+    this.pageSwitcher = new PageSwitcher(this.toolbarWrap, {
+      groups,
+      current: this.route,
+      trigger: this.routeButton,
+      onLaunch
+    });
+    const empty = groups.length === 0;
+    this.routeButton.disabled = empty;
+    this.routeButton.title = empty ? '没有可用页面' : '切换页面';
+    this.routeButton.addEventListener('click', () => {
+      if (!this.pageSwitcher || this.device.querySelector('.wxa-error')) return;
+      this.pageSwitcher.toggle();
+    });
+  }
+
   setTabBar(config: TabBarConfig | undefined, onTap: (pagePath: string, index: number) => void) {
     this.tabBarConfig = config && config.list?.length && !config.custom ? config : null;
     this.onTabTap = onTap;
   }
 
   setRoute(route: string) {
+    this.route = route;
     this.routeLabel.textContent = route;
+    this.pageSwitcher?.setCurrent(route);
   }
 
   setNavigation(state: Partial<NavigationState>) {
@@ -429,6 +458,7 @@ export class PhoneShell {
 
   showError(message: string) {
     this.clearError();
+    this.pageSwitcher?.close();
     const el = element('div', 'wxa-error', message);
     this.device.appendChild(el);
   }
